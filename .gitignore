@@ -22,7 +22,13 @@ venv/
 /data/archive/
 /backup_before_restart/
 *.backup
+/data/raw/runs/*.zip
+/data/raw/logs.jsonl
+/data/raw/metrics.jsonl
 
 
 # Uncompressed fault telemetry (stored as ZIP archives)
 /data/raw/runs/fault_*/
+
+# Original runs excluded during experimental quality control
+/data/quarantine/
