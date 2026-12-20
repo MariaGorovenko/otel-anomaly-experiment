@@ -21,13 +21,14 @@ venv/
 /data/raw/pilot_snapshot/
 /data/archive/
 /backup_before_restart/
-/data/raw/runs/*.zip
 /data/raw/logs.jsonl
 /data/raw/metrics.jsonl
 
 
-# Uncompressed fault telemetry (stored as ZIP archives)
-/data/raw/runs/fault_*/
 
 # Original runs excluded during experimental quality control
 /data/quarantine/
+
+# Uncompressed telemetry and local inspection examples
+/data/raw/runs/
+/data/raw/runs_example/
