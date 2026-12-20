@@ -21,7 +21,6 @@ venv/
 /data/raw/pilot_snapshot/
 /data/archive/
 /backup_before_restart/
-*.backup
 /data/raw/runs/*.zip
 /data/raw/logs.jsonl
 /data/raw/metrics.jsonl
