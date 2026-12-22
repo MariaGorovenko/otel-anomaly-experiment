@@ -32,3 +32,6 @@ venv/
 # Uncompressed telemetry and local inspection examples
 /data/raw/runs/
 /data/raw/runs_example/
+
+# Generated ETL reports
+/data/reports/inventory*/

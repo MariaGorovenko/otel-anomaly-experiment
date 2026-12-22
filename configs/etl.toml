@@ -1,0 +1,16 @@
+# Параметры текущего научного эксперимента
+archives_dir = "data/raw/archives"
+inventory_dir = "data/reports/inventory"
+runs_per_scenario = 20
+metadata_schema_version = 3
+expected_locust_users = 5
+normal_duration_seconds = 1800
+fault_duration_seconds = 1200
+warmup_seconds = 180
+
+[fault_services]
+adFailure = "ad"
+adHighCpu = "ad"
+paymentFailure = "payment"
+paymentUnreachable = "payment"
+productCatalogLockContention = "product-catalog"
