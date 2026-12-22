@@ -7,6 +7,7 @@ from statistics import median
 
 from etl.readers.archive_reader import read_metadata
 from etl.readers.otlp_reader import iter_logs, iter_metrics
+from etl.time_utils import timestamp_ns
 
 NS = 1_000_000_000
 EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
@@ -20,17 +21,6 @@ METRIC_FIELDS = {
 }
 SOURCE_KEYS = ("service.name", "container.name", "container.id",
                "host.name", "process.pid", "k8s.container.name")
-
-
-def timestamp_ns(value):
-    """Проверка и преобразование наносекундной метки."""
-    if isinstance(value, bool) or not isinstance(value, (str, int)):
-        return None
-    try:
-        number = int(value)
-    except ValueError:
-        return None
-    return number if 0 < number <= 2**63 - 1 else None
 
 
 def iso_ns(value):
