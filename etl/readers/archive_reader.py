@@ -19,16 +19,21 @@ def read_metadata(archive_path: Path) -> dict:
 
 
 def iter_jsonl(archive_path: Path, filename: str):
-    # Формируем путь к файлу внутри архива.
-    member = f"{archive_path.stem}/{filename}"
+    # Возвращаем только JSON-объекты без номеров строк.
+    for _, batch in iter_jsonl_numbered(archive_path, filename):
+        yield batch
 
-    # Открываем архив без распаковки его содержимого.
+
+def iter_jsonl_numbered(archive_path: Path, filename: str):
+    # Формируем путь к файлу внутри ZIP.
+    member = f"{archive_path.stem}/{filename}"
+    # Открываем ZIP-архив.
     with ZipFile(archive_path, "r") as archive:
         with archive.open(member) as file:
-
-            for line in file:
+            # Читаем файл построчно с помощью enumerate().
+            for line_number, line in enumerate(file, start=1):
+                # Пропускаем пустые строки.
                 if not line.strip():
                     continue
-
-                # Передаем один JSON-объект на обработку.
-                yield json.loads(line)
+                # Возвращаем номер строки и JSON-объект.
+                yield line_number, json.loads(line)
