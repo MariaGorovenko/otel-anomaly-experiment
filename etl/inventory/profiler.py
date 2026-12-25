@@ -8,6 +8,7 @@ from statistics import median
 from etl.readers.archive_reader import read_metadata
 from etl.readers.otlp_reader import iter_logs, iter_metrics
 from etl.time_utils import timestamp_ns
+from etl.json_utils import canonical, context_key
 
 NS = 1_000_000_000
 EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
@@ -31,20 +32,6 @@ def iso_ns(value):
         raise ValueError("В метаданных требуется часовой пояс")
     delta = dt - EPOCH
     return (delta.days * 86400 + delta.seconds) * NS + delta.microseconds * 1000
-
-
-def canonical(value):
-    """Стабильное представление для сравнения вложенных JSON-объектов."""
-    return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
-
-
-def context_key(obj):
-    """Сравнение ресурсов и наборов атрибутов независимо от порядка атрибутов."""
-    # Порядок OTLP-атрибутов не определяет идентичность ресурса/ряда.
-    result = dict(obj)
-    if "attributes" in result:
-        result["attributes"] = sorted(result["attributes"], key=canonical)
-    return canonical(result)
 
 
 def profile_fields(fields, obj):

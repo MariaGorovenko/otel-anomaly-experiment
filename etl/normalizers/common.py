@@ -91,7 +91,7 @@ def normalize_common(entry, run_id, record):
     }
 
 
-def collect_extra(entry, record, known_record_fields):
+def collect_extra(entry, record, known_record_fields, additional_context=None):
     """Собираем поля, не представленные в отдельных столбцах."""
 
     extra = {
@@ -120,6 +120,10 @@ def collect_extra(entry, record, known_record_fields):
             known_record_fields
         )
     }
+    
+    # Добавляем специфический контекст сигнала.
+    if additional_context is not None:
+        extra.update(additional_context)
 
     # Удаляем пустые группы дополнительных полей.
     extra = {
